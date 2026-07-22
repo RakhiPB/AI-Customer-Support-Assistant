@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}NovaDesk — AI Customer Support, Without the Script{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">{% endblock %}
+
+{% block content %}
+
+<!-- HERO ================================================================ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">AI Customer Support</span>
+      <h1>Support that reads<br>the room, not a script.</h1>
+      <p class="hero-sub">
+        NovaDesk pairs LangChain with Groq's fast inference to understand what a
+        customer actually needs, pull the right answer from your knowledge base,
+        and reply like a person who's paying attention — every single time.
+      </p>
+      <div class="hero-actions">
+        <a href="{{ url_for('signup') }}" class="btn btn-accent">Get Started Free</a>
+        <a href="{{ url_for('signin') }}" class="btn btn-ghost">Sign In</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>11</strong><span>Intent categories</span></div>
+        <div><strong>&lt;1s</strong><span>Groq inference</span></div>
+        <div><strong>0</strong><span>Repeated replies</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-chat">
+        <div class="mock-chat-head">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="mock-chat-title">NovaDesk Assistant</span>
+        </div>
+        <div class="mock-chat-body" id="mockChatBody">
+          <div class="mock-msg mock-msg-user">My order #48213 hasn't arrived yet.</div>
+          <div class="mock-msg mock-msg-bot">I'm sorry for the wait — let me check that for you. Give me one second.</div>
+          <div class="mock-msg mock-msg-user">It's been 6 days now.</div>
+          <div class="mock-msg mock-msg-bot mock-msg-typing"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="hero-blob"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES ============================================================= -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a support desk actually needs</h2>
+      <p>Not a generic chatbot wrapper — a purpose-built assistant for retail support conversations.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Intent Detection</h3>
+        <p>Every message is classified into one of 11 categories — from Order Status to Complaints — so the right context gets used every time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📚</div>
+        <h3>Knowledge Retrieval</h3>
+        <p>Answers are grounded in your knowledge base first, then written naturally — not invented, not copy-pasted.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔁</div>
+        <h3>Never Repeats Itself</h3>
+        <p>Ask about a delayed order three times and get three genuinely different, accurate responses — never a canned repeat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Full Conversation Memory</h3>
+        <p>Follow-up questions, short replies, and context carry through the whole session — nothing gets lost.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💛</div>
+        <h3>Genuine Empathy</h3>
+        <p>Complaints get acknowledged before they get solved. The tone adapts to frustration instead of ignoring it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Groq-Speed Responses</h3>
+        <p>Powered by Groq's LPU inference for near-instant replies, even with full conversation context attached.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US ========================================================= -->
+<section class="section section-alt">
+  <div class="container why-grid">
+    <div class="why-copy">
+      <span class="eyebrow">Why NovaDesk</span>
+      <h2>Built like a support team, not a FAQ bot</h2>
+      <p>Most support widgets return the same three sentences no matter what you ask. NovaDesk treats every reply as a fresh one — grounded in real data, shaped by the conversation so far.</p>
+      <ul class="why-list">
+        <li><span>01</span>Retrieval-first answers, so nothing is made up</li>
+        <li><span>02</span>Context-aware follow-up questions when details are missing</li>
+        <li><span>03</span>A tone that stays professional even when customers aren't calm</li>
+        <li><span>04</span>Transparent intent labels for every conversation, for your own reporting</li>
+      </ul>
+    </div>
+    <div class="why-panel card">
+      <div class="why-panel-row">
+        <span class="badge">Order Status</span>
+        <p>"Could you share your Order ID so I can check exactly where it is?"</p>
+      </div>
+      <div class="why-panel-row">
+        <span class="badge">Complaints</span>
+        <p>"I'm really sorry — that's not the experience we want for you. Let's fix it."</p>
+      </div>
+      <div class="why-panel-row">
+        <span class="badge">Technical Support</span>
+        <p>"Does the power light turn on at all when you press the button?"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT SECTION =================================================== -->
+<section class="section" id="ai-assistant">
+  <div class="container ai-grid">
+    <div class="ai-visual card">
+      <div class="ai-visual-head">
+        <span>Live Intent Detection</span>
+      </div>
+      <div class="ai-visual-body">
+        <div class="ai-tag" style="--d:0s">Product Inquiry</div>
+        <div class="ai-tag" style="--d:0.15s">Order Status</div>
+        <div class="ai-tag ai-tag-active" style="--d:0.3s">Shipping</div>
+        <div class="ai-tag" style="--d:0.45s">Returns</div>
+        <div class="ai-tag" style="--d:0.6s">Refunds</div>
+        <div class="ai-tag" style="--d:0.75s">Warranty</div>
+        <div class="ai-tag" style="--d:0.9s">Technical Support</div>
+        <div class="ai-tag" style="--d:1.05s">Payment Issues</div>
+        <div class="ai-tag" style="--d:1.2s">Account Issues</div>
+        <div class="ai-tag" style="--d:1.35s">Complaints</div>
+        <div class="ai-tag" style="--d:1.5s">General Query</div>
+      </div>
+    </div>
+    <div class="ai-copy">
+      <span class="eyebrow">Under the Hood</span>
+      <h2>LangChain orchestration, Groq inference</h2>
+      <p>Each message flows through intent classification, knowledge base retrieval, and a context-aware LangChain prompt before Groq generates the final reply — typically in well under a second.</p>
+      <div class="ai-steps">
+        <div class="ai-step"><strong>1.</strong> Classify intent from message + history</div>
+        <div class="ai-step"><strong>2.</strong> Retrieve grounded knowledge base context</div>
+        <div class="ai-step"><strong>3.</strong> Generate a fresh, empathetic reply via Groq</div>
+      </div>
+      <a href="{{ url_for('signup') }}" class="btn btn-primary">Try the Assistant</a>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER SUPPORT SECTION ================================================ -->
+<section class="section section-dark">
+  <div class="container support-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--amber-400)">Customer Support Categories</span>
+      <h2 style="color:#fff">One assistant, every kind of question</h2>
+      <p style="color:var(--text-on-dark-muted)">From "where's my order" to "this arrived broken," NovaDesk routes and resolves it all inside a single conversation.</p>
+    </div>
+    <div class="support-pills">
+      <span>Product Inquiry</span><span>Order Status</span><span>Shipping</span>
+      <span>Returns</span><span>Refunds</span><span>Warranty</span>
+      <span>Technical Support</span><span>Payment Issues</span><span>Account Issues</span>
+      <span>Complaints</span><span>General Query</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ PREVIEW ============================================================ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Quick answers</h2>
+    </div>
+    <div class="faq-preview">
+      <details open>
+        <summary>Is this a rule-based chatbot?</summary>
+        <p>No — NovaDesk uses a real LLM (via Groq) for every reply, guided by retrieval from your knowledge base rather than fixed scripts.</p>
+      </details>
+      <details>
+        <summary>Will it repeat the same answer to a repeated question?</summary>
+        <p>No. The assistant is explicitly instructed to vary its wording every time while keeping facts consistent.</p>
+      </details>
+      <details>
+        <summary>What happens if the AI service is unreachable?</summary>
+        <p>Errors are handled gracefully with a clear, friendly message instead of the app crashing.</p>
+      </details>
+    </div>
+    <a href="{{ url_for('faq') }}" class="btn btn-ghost" style="margin-top:24px;">View Full FAQ</a>
+  </div>
+</section>
+
+<!-- CONTACT PREVIEW ======================================================== -->
+<section class="section section-alt">
+  <div class="container contact-cta">
+    <div>
+      <h2>Ready to see it in action?</h2>
+      <p>Create a free account and start a conversation with the assistant in under a minute.</p>
+    </div>
+    <div class="contact-cta-actions">
+      <a href="{{ url_for('signup') }}" class="btn btn-accent">Get Started Free</a>
+      <a href="{{ url_for('contact') }}" class="btn btn-ghost">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/homepage.js') }}"></script>{% endblock %}

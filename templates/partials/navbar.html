@@ -1,0 +1,38 @@
+<nav class="navbar">
+  <div class="container">
+    <a href="{{ url_for('homepage') }}" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20H6.5L4 20V12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="9" cy="12" r="1.1" fill="currentColor"/>
+          <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1.1" fill="currentColor"/>
+        </svg>
+      </span>
+      NovaDesk
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="{{ url_for('homepage') }}" class="{{ 'active' if request.endpoint == 'homepage' }}">Home</a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
+      <a href="{{ url_for('faq') }}" class="{{ 'active' if request.endpoint == 'faq' }}">FAQ</a>
+      <a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a>
+      {% if current_user %}
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' }}">Dashboard</a>
+      {% endif %}
+    </div>
+
+    <div class="nav-actions">
+      {% if current_user %}
+        <a href="{{ url_for('chat_page') }}" class="btn btn-ghost btn-sm">Open Chat</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-primary btn-sm">Log Out</a>
+      {% else %}
+        <a href="{{ url_for('signin') }}" class="btn btn-ghost btn-sm">Sign In</a>
+        <a href="{{ url_for('signup') }}" class="btn btn-primary btn-sm"><span class="full-label">Get Started</span></a>
+      {% endif %}
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,144 @@
+{
+  "Product Inquiry": {
+    "info": [
+      "Our catalog includes electronics, home appliances, fashion, and accessories.",
+      "Product specifications, images, and customer reviews are listed on each product page.",
+      "Stock availability and estimated delivery dates vary by region and are shown at checkout.",
+      "We offer price-match consideration on select items purchased within the last 7 days."
+    ],
+    "sample_responses": [
+      "That item is currently in stock, and full specifications are on the product page.",
+      "I can help with product details — could you share the product name you're asking about?",
+      "We carry a few variants of that product; let me know your preferred size or color and I'll confirm availability."
+    ]
+  },
+  "Order Status": {
+    "info": [
+      "Orders can be tracked using the Order ID sent in the confirmation email or SMS.",
+      "Standard processing time before shipment is 1-2 business days.",
+      "Order status updates automatically move through: Placed, Processing, Shipped, Out for Delivery, Delivered.",
+      "If an order has not updated in over 5 business days, it should be escalated to the logistics team."
+    ],
+    "sample_responses": [
+      "Could you share your Order ID so I can look into the current status for you?",
+      "I understand you're waiting on this — once I have your Order ID I can check exactly where it is.",
+      "Let me pull up the latest tracking update; may I have your Order ID?"
+    ]
+  },
+  "Shipping": {
+    "info": [
+      "Standard shipping takes 3-7 business days depending on the destination.",
+      "Express shipping options are available at checkout for most metro areas.",
+      "Delays can occur due to weather, regional holidays, or courier capacity issues.",
+      "Shipping fees are waived on orders above a certain threshold, shown at checkout."
+    ],
+    "sample_responses": [
+      "I'm sorry for the delay — could you share your Order ID so I can check the shipment's current location?",
+      "I know waiting on a package is frustrating. Let me check the courier update for you with your Order ID.",
+      "Thanks for flagging this. I'll take a look at the shipping timeline once I have your Order ID."
+    ]
+  },
+  "Returns": {
+    "info": [
+      "Most items can be returned within 30 days of delivery in original condition.",
+      "Free return pickups are available in most serviceable locations.",
+      "Personal care, innerwear, and perishable items are generally non-returnable for hygiene reasons.",
+      "A return can be initiated from the Order History page or directly through this chat."
+    ],
+    "sample_responses": [
+      "I can start a return for you — could you confirm the Order ID and the reason for the return?",
+      "Let's get a return scheduled — what's the Order ID for the item you'd like to send back?",
+      "I'm sorry the item didn't work out. I can arrange a free pickup — what's the Order ID?"
+    ]
+  },
+  "Refunds": {
+    "info": [
+      "Refunds are processed to the original payment method within 5-7 business days after the returned item is received.",
+      "Refunds for prepaid orders are issued automatically once the returned item passes a quality check.",
+      "Cash-on-delivery refunds are issued to a linked bank account or store credit, per the customer's choice.",
+      "Refund status can be tracked from the Order History page."
+    ],
+    "sample_responses": [
+      "Refunds typically post within 5-7 business days once we receive the item back. Would you like me to check yours?",
+      "I understand waiting on a refund is frustrating — could you share the Order ID so I can check its status?",
+      "Let me look into that refund for you. Do you have the Order ID handy?"
+    ]
+  },
+  "Warranty": {
+    "info": [
+      "Most electronics come with a 1-year manufacturer warranty covering hardware defects.",
+      "Warranty claims require proof of purchase (order confirmation or invoice).",
+      "Physical damage, water damage, and unauthorized repairs typically void warranty coverage.",
+      "Extended warranty plans can be purchased within 15 days of delivery for eligible products."
+    ],
+    "sample_responses": [
+      "That should still be covered under warranty — could you share your Order ID or invoice number?",
+      "I can help file a warranty claim. Can you describe the issue you're experiencing with the product?",
+      "Let's check your warranty eligibility — do you have the original order confirmation handy?"
+    ]
+  },
+  "Technical Support": {
+    "info": [
+      "For devices that won't power on, check the power source, cable, and hold the power button for 10 seconds.",
+      "Software issues are often resolved by restarting the device and ensuring it has the latest firmware/update.",
+      "If a device shows physical damage, it should be routed to the repair/warranty process instead of basic troubleshooting.",
+      "Persistent hardware faults within the warranty period qualify for a free repair or replacement."
+    ],
+    "sample_responses": [
+      "I'm sorry you're running into this. Does the power light turn on at all when you press the power button?",
+      "Let's troubleshoot together — have you tried a different power outlet or cable already?",
+      "That sounds frustrating. Could you tell me exactly what happens when you try to turn it on?"
+    ]
+  },
+  "Payment Issues": {
+    "info": [
+      "Failed payments are usually caused by bank authorization limits, expired cards, or network timeouts.",
+      "Duplicate charges from a failed transaction are automatically reversed within 5-7 business days.",
+      "We accept major credit/debit cards, UPI, net banking, and popular digital wallets.",
+      "For security, we never ask customers to share OTPs or full card numbers over chat."
+    ],
+    "sample_responses": [
+      "Sorry about that — could you tell me whether the payment failed at checkout or after the amount was deducted?",
+      "If you were charged but the order didn't confirm, that amount is typically reversed automatically within a week. Want me to check the transaction?",
+      "Let's sort this out — which payment method were you using when the issue occurred?"
+    ]
+  },
+  "Account Issues": {
+    "info": [
+      "Accounts get locked after multiple failed login attempts as a security measure.",
+      "Password resets can be triggered via the 'Forgot Password' link using the registered email or phone number.",
+      "Account details (email, phone, address) can be updated from the Profile page.",
+      "Suspicious login activity may temporarily restrict an account pending verification."
+    ],
+    "sample_responses": [
+      "I'm sorry for the trouble logging in — have you tried the 'Forgot Password' option to reset your credentials?",
+      "Let's get your account unlocked. Can you confirm the email or phone number linked to it?",
+      "That's odd — let me help. Could you tell me what happens exactly when you try to log in?"
+    ]
+  },
+  "Complaints": {
+    "info": [
+      "All complaints are logged and reviewed by the customer experience team within 24 hours.",
+      "Serious complaints (damaged goods, wrong item, safety issues) are prioritized for expedited resolution.",
+      "Customers are entitled to a replacement, refund, or compensation depending on the nature of the complaint.",
+      "Repeated complaints on the same order are automatically escalated to a senior support agent."
+    ],
+    "sample_responses": [
+      "I'm really sorry to hear that — that's not the experience we want for you. Could you share your Order ID so I can look into it right away?",
+      "That's completely understandable to be upset about. Let me see what we can do to make this right — what's the Order ID?",
+      "Thank you for your patience despite this. Let's get this resolved — could you share a bit more detail on what happened?"
+    ]
+  },
+  "General Query": {
+    "info": [
+      "Customer support is available 24/7 through this chat, and via phone during business hours.",
+      "General company information, policies, and FAQs are available on the FAQ page.",
+      "For queries outside standard categories, the assistant should ask clarifying questions before answering."
+    ],
+    "sample_responses": [
+      "Happy to help — could you tell me a bit more about what you need?",
+      "Sure, I can look into that. Could you clarify exactly what you'd like to know?",
+      "I want to make sure I get you the right answer — could you share a few more details?"
+    ]
+  }
+}

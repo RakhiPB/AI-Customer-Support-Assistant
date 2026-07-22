@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact — NovaDesk{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:64px;">
+  <div class="container" style="max-width:560px;">
+    <span class="eyebrow">Contact</span>
+    <h1 style="font-size:34px;">Get in touch</h1>
+    <p style="font-size:15.5px; margin-bottom:32px;">Questions about NovaDesk, feedback, or an internship inquiry — send us a message.</p>
+
+    <form class="card" method="POST" action="{{ url_for('contact') }}" style="padding:32px;">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Jordan Lee" required>
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="How can we help?" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

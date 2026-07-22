@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Chat — NovaDesk{% endblock %}
+{% block body_class %}page-app{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+
+  <div class="app-main chat-main" data-conversation-id="{{ conversation['id'] }}">
+    <div class="app-topbar chat-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      <div class="chat-topbar-info">
+        <h1 class="app-topbar-title">{{ conversation['title'] }}</h1>
+        <span class="chat-topbar-sub">AI Customer Support Assistant</span>
+      </div>
+      <div class="chat-topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="clearChatBtn">Clear Chat</button>
+        <button class="btn btn-primary btn-sm" id="newChatBtn">+ New Chat</button>
+      </div>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+      {% if messages %}
+        {% for m in messages %}
+          <div class="chat-msg chat-msg-{{ m['role'] }}">
+            <div class="chat-avatar chat-avatar-{{ m['role'] }}">
+              {{ '🤖' if m['role'] == 'assistant' else (current_user.name[0] | upper) }}
+            </div>
+            <div class="chat-bubble-wrap">
+              {% if m['role'] == 'assistant' and m['intent'] %}
+                <span class="chat-intent-tag">{{ m['intent'] }}</span>
+              {% endif %}
+              <div class="chat-bubble">{{ m['content'] }}</div>
+              <span class="chat-timestamp">{{ m['created_at'][11:16] }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="chat-empty-state" id="chatEmptyState">
+          <div class="chat-empty-icon">💬</div>
+          <h2>How can I help you today?</h2>
+          <p>Ask about an order, a return, a technical issue, or anything else — I'm listening.</p>
+          <div class="chat-suggestions">
+            <button class="chat-suggestion" type="button">My order hasn't arrived yet</button>
+            <button class="chat-suggestion" type="button">I want to return an item</button>
+            <button class="chat-suggestion" type="button">My payment failed at checkout</button>
+            <button class="chat-suggestion" type="button">The product arrived damaged</button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <form class="chat-composer" id="chatComposer" autocomplete="off">
+      <textarea
+        id="chatInput"
+        class="chat-input"
+        placeholder="Type your message… (Enter to send, Shift+Enter for a new line)"
+        rows="1"
+        maxlength="2000"
+      ></textarea>
+      <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">
+          <path d="M4 12L20 4L13 20L11 13L4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

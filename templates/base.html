@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NovaDesk Support{% endblock %}</title>
+  <meta name="description" content="AI-powered customer support assistant built with Flask, LangChain, and Groq.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%230A1730%22/><circle cx=%229%22 cy=%2212%22 r=%221.3%22 fill=%22%23E8A33D%22/><circle cx=%2212%22 cy=%2212%22 r=%221.3%22 fill=%22%23E8A33D%22/><circle cx=%2215%22 cy=%2212%22 r=%221.3%22 fill=%22%23E8A33D%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  {% block navbar %}{% include "partials/navbar.html" %}{% endblock %}
+  {% include "partials/flash.html" %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+    {% include "partials/footer.html" %}
+  {% endblock %}
+
+  <script>
+    // Shared nav toggle + flash auto-dismiss (used across every page)
+    document.addEventListener("DOMContentLoaded", function () {
+      const toggle = document.getElementById("navToggle");
+      const links = document.getElementById("navLinks");
+      if (toggle && links) {
+        toggle.addEventListener("click", function () {
+          links.classList.toggle("open");
+        });
+      }
+      const flashStack = document.getElementById("flashStack");
+      if (flashStack) {
+        setTimeout(() => {
+          flashStack.style.transition = "opacity 0.4s ease";
+          flashStack.style.opacity = "0";
+          setTimeout(() => flashStack.remove(), 400);
+        }, 4500);
+      }
+    });
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

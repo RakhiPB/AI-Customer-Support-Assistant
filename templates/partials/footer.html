@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="{{ url_for('homepage') }}" class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20H6.5L4 20V12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="9" cy="12" r="1.1" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+              <circle cx="15" cy="12" r="1.1" fill="currentColor"/>
+            </svg>
+          </span>
+          NovaDesk
+        </a>
+        <p>AI-powered customer support that understands intent, remembers context, and never sounds like a script.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="{{ url_for('homepage') }}#features">Features</a>
+        <a href="{{ url_for('homepage') }}#ai-assistant">AI Assistant</a>
+        <a href="{{ url_for('faq') }}">FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('signup') }}">Get Started</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Account</h5>
+        <a href="{{ url_for('signin') }}">Sign In</a>
+        <a href="{{ url_for('signup') }}">Create Account</a>
+        {% if current_user %}<a href="{{ url_for('dashboard') }}">Dashboard</a>{% endif %}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; {{ now_year }} NovaDesk Support. Built for internship demonstration purposes.</span>
+      <div class="social-row">
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="GitHub">gh</a>
+      </div>
+    </div>
+  </div>
+</footer>

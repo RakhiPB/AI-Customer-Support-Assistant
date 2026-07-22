@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — NovaDesk{% endblock %}
+{% block body_class %}page-app{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+  {% include "partials/sidebar.html" %}
+
+  <div class="app-main">
+    <div class="app-topbar">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">☰</button>
+      <h1 class="app-topbar-title">Dashboard</h1>
+      <a href="{{ url_for('chat_page') }}" class="btn btn-primary btn-sm">Open Chat</a>
+    </div>
+
+    <div class="app-content">
+      <div class="dash-hero card">
+        <div>
+          <span class="eyebrow">Welcome back</span>
+          <h2>Hi {{ current_user.name.split(' ')[0] }}, ready to help a customer?</h2>
+          <p>Start a new conversation or jump back into a recent one.</p>
+        </div>
+        <form action="{{ url_for('api_new_conversation') }}" method="POST" id="dashNewChatForm">
+          <button type="submit" class="btn btn-accent">+ New Chat</button>
+        </form>
+      </div>
+
+      <div class="dash-stats">
+        <div class="card dash-stat">
+          <span class="dash-stat-value">{{ total_conversations }}</span>
+          <span class="dash-stat-label">Total Conversations</span>
+        </div>
+        <div class="card dash-stat">
+          <span class="dash-stat-value">{{ total_messages }}</span>
+          <span class="dash-stat-label">Messages Sent</span>
+        </div>
+        <div class="card dash-stat">
+          <span class="dash-stat-value">{{ intent_categories | length }}</span>
+          <span class="dash-stat-label">Support Categories</span>
+        </div>
+      </div>
+
+      <div class="dash-two-col">
+        <div class="card dash-panel">
+          <div class="dash-panel-head">
+            <h3>Recent Conversations</h3>
+            <a href="{{ url_for('chat_page') }}">View all</a>
+          </div>
+          {% if conversations %}
+            <div class="dash-convo-list">
+              {% for c in conversations %}
+              <a href="{{ url_for('chat_page', conversation_id=c['id']) }}" class="dash-convo-item">
+                <div class="dash-convo-icon">💬</div>
+                <div class="dash-convo-body">
+                  <div class="dash-convo-title">{{ c['title'] }}</div>
+                  <div class="dash-convo-snippet">{{ c['last_message'] or 'No messages yet' }}</div>
+                </div>
+                <div class="dash-convo-date">{{ c['created_at'][:10] }}</div>
+              </a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="dash-empty">
+              <p>No conversations yet. Start your first chat to see it here.</p>
+              <a href="{{ url_for('chat_page') }}" class="btn btn-ghost btn-sm">Start Chatting</a>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="card dash-panel">
+          <div class="dash-panel-head">
+            <h3>Support Categories</h3>
+          </div>
+          <div class="dash-category-grid">
+            {% for cat in intent_categories %}
+            <span class="dash-category-pill">{{ cat }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

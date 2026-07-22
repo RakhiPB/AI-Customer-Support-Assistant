@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}FAQ — NovaDesk{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:64px;">
+  <div class="container" style="max-width:820px;">
+    <span class="eyebrow">FAQ</span>
+    <h1 style="font-size:36px;">Frequently Asked Questions</h1>
+    <p style="font-size:15.5px; margin-bottom:36px;">Everything you might want to know before chatting with the assistant.</p>
+
+    <div class="faq-preview" style="max-width:100%;">
+      <details open>
+        <summary>Is this a rule-based chatbot?</summary>
+        <p>No. NovaDesk uses a real large language model via the Groq API, guided by intent classification and retrieval from a JSON knowledge base rather than fixed decision trees.</p>
+      </details>
+      <details>
+        <summary>Will the assistant repeat the same answer if I ask twice?</summary>
+        <p>No. The assistant's system prompt explicitly instructs it to vary its wording every time, even for repeated complaints, while keeping the underlying facts accurate.</p>
+      </details>
+      <details>
+        <summary>What support categories does it understand?</summary>
+        <p>Product Inquiry, Order Status, Shipping, Returns, Refunds, Warranty, Technical Support, Payment Issues, Account Issues, Complaints, and General Query.</p>
+      </details>
+      <details>
+        <summary>Does it remember earlier messages in the conversation?</summary>
+        <p>Yes. Conversation history is stored per-conversation in SQLite and passed back into the model on every turn, so follow-up questions and short replies stay in context.</p>
+      </details>
+      <details>
+        <summary>What happens if the Groq API key is missing or invalid?</summary>
+        <p>The app detects this and returns a clear, friendly error message in the chat instead of crashing, and logs the issue for the site administrator.</p>
+      </details>
+      <details>
+        <summary>Can I clear a conversation and start over?</summary>
+        <p>Yes — use the "Clear Chat" button in the chat header to wipe the current conversation, or "New Chat" to start a fresh one entirely.</p>
+      </details>
+      <details>
+        <summary>Is my data private?</summary>
+        <p>Conversations are stored locally in the app's SQLite database, tied to your account, and are not shared with any third party beyond the Groq API call needed to generate a reply.</p>
+      </details>
+      <details>
+        <summary>Can I use a different Groq model?</summary>
+        <p>Yes — set MODEL_NAME in your .env file to any chat model supported by your Groq account.</p>
+      </details>
+    </div>
+
+    <div class="contact-cta card" style="margin-top:48px; padding:32px;">
+      <div>
+        <h2 style="margin-bottom:6px;">Still have questions?</h2>
+        <p style="margin:0;">Reach out and our team will get back to you.</p>
+      </div>
+      <div class="contact-cta-actions">
+        <a href="{{ url_for('contact') }}" class="btn btn-ghost">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

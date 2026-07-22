@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}About — NovaDesk{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/homepage.css') }}">{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:64px;">
+  <div class="container" style="max-width:820px;">
+    <span class="eyebrow">About Us</span>
+    <h1 style="font-size:38px;">Built to make support feel human again</h1>
+    <p style="font-size:16px;">
+      NovaDesk started as an internship project exploring what happens when you give a
+      support chatbot real conversational memory and a retrieval-grounded knowledge base
+      instead of a decision tree. The result is an assistant that classifies intent,
+      references real support information, and writes a fresh reply every time — even
+      when a customer asks the same thing three different ways.
+    </p>
+    <p style="font-size:16px;">
+      Under the hood, NovaDesk is a Flask web application backed by LangChain and Groq's
+      LPU inference. Every conversation is classified into one of eleven support
+      categories, grounded against a JSON knowledge base, and answered with a tone that
+      adapts to the customer's mood — empathetic during a complaint, efficient during a
+      quick product question.
+    </p>
+
+    <div class="feature-grid" style="margin-top:44px; grid-template-columns:repeat(3,1fr);">
+      <div class="feature-card">
+        <div class="feature-icon">🎓</div>
+        <h3>Academic Roots</h3>
+        <p>Originally built as a BSc Computer Science internship deliverable, focused on real-world LLM application architecture.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛠️</div>
+        <h3>Practical Stack</h3>
+        <p>Flask, LangChain, Groq, and SQLite — no unnecessary frameworks, just what the product needs.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Customer-First</h3>
+        <p>Every design decision, from tone to retrieval, is aimed at making the customer feel heard.</p>
+      </div>
+    </div>
+
+    <div class="contact-cta card" style="margin-top:48px; padding:32px;">
+      <div>
+        <h2 style="margin-bottom:6px;">Want to see it in action?</h2>
+        <p style="margin:0;">Create a free account and start a conversation.</p>
+      </div>
+      <div class="contact-cta-actions">
+        <a href="{{ url_for('signup') }}" class="btn btn-accent">Get Started Free</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
